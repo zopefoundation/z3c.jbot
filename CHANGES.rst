@@ -4,6 +4,8 @@ Changes
 3.2 (unreleased)
 ----------------
 
+- Move package metadata from setup.py to pyproject.toml.
+
 - Add support for Python 3.14, 3.15.
 
 - Drop support for Python 3.10, 3.9.
