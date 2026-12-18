@@ -7,6 +7,54 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "z3c.jbot"
+version = "3.2.dev0"
+description = "Drop-in template overrides."
+license = "ZPL-2.1"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: Zope",
+    "Framework :: Zope :: 3",
+    "Framework :: Zope :: 5",
+    "Framework :: Zope :: 6",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Zope Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "zope.pagetemplate",
+    "zope.component",
+    "zope.configuration",
+    "zope.security",
+    "zope.publisher",
+]
+keywords = ["page", "template", "override"]
+
+[project.optional-dependencies]
+test = [
+    "Zope",
+    "Products.BTreeFolder2",
+    "Products.CMFCore",
+    "plone.resource",
+]
+
+[project.urls]
+Source = "https://github.com/zopefoundation/z3c.jbot"
+Issues = "https://github.com/zopefoundation/z3c.jbot/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/z3c.jbot/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["z3c.jbot"]
@@ -29,3 +77,11 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CHANGES.rst"]}
+
+[tool.zest-releaser]
+create-wheel = false
+extra-message = ""
+upload-pypi = false
